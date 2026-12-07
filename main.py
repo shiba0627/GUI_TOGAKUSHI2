@@ -11,11 +11,13 @@ import numpy as np
 from datetime import datetime
 # ==== 定数設定 ====
 BUTTON_SIZE = 250
-HOVER_TIME  = 0.3
+HOVER_TIME  = 0.3#確定までの時間
 ARC_RADIUS  = 30
 
 #SERVER_HOST = '192.168.1.102'#有線
-SERVER_HOST = '192.168.5.3'#無線(TOGAKUSHI2)  
+SERVER_HOST = '192.168.5.3'#無線(TOGAKUSHI2)
+#SERVER_HOST = '192.168.143.155'
+
 
 # ポートを制御用と画像用に分離
 CONTROL_PORT = 12345 # 制御・状態
@@ -340,7 +342,7 @@ class GUIApp:
         self.update_image_display()
 
         #self.root.after(33, self.check_cursor) # 約30fps
-        self.root.after(50, self.check_cursor)
+        self.root.after(20, self.check_cursor)
     def on_close(self):
         self.save_log()
         self.root.destroy()
